@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MovieReviewz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="left">
+        <h1>Movie Reviewz</h1>
+    </div>
+
+
+
+{% if session.get("username") %}
+    <span>{{ session.get("username") }}</span>
+{% else %}
+    <span>Guest</span>
+{% endif %}
+
+</header>
+
+
+    <main>
+<footer class="bottombar">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('reviews') }}">Reviews</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+</footer>
+    {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

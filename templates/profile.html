@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, @{{ user.username }}</h2>
+
+
+<div class="card settings-card">
+
+    <h3>Settings</h3>
+    
+    <button onclick="window.location='{{ url_for('change_username') }}'">Change username</button>
+    <button onclick="window.location='{{ url_for('change_password') }}'">Change password</button>
+
+    <button class="logout-btn" onclick="window.location='{{ url_for('logout') }}'">Log out</button>
+    
+</div>
+
+<div class="card recent-reviews-card">
+
+    <h3>Your Recent Reviews</h3>
+
+    {% if reviews %}
+        {% for r in reviews %}
+           <div class="review-item">
+                <h4>{{ r.movie_title }} ⭐{{ r.rating }}</h4>
+                <p>{{ r.review_text[:120] }}{% if r.review_text|length > 120 %}...{% endif %}</p>
+                <a href="/review/{{ r.id }}" class="view-full-btn">View Full Review</a>
+
+                <form action="/delete_review/{{ r.id }}" method="POST" style="display:inline;">
+    <button type="submit" class="delete-btn-small">Delete</button>
+</form>
+
+            </div>
+            <hr>
+{% endfor %}
+
+    {% else %}
+        <p>You haven't posted any reviews yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

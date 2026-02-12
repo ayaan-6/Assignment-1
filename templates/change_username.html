@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Change Username</h2>
+
+{% if message %}
+<p style="color:rgb(0, 0, 0);">{{ message }}</p>
+{% endif %}
+
+<form method="POST">
+    <label>New Username</label>
+    <input type="text" name="new_username">
+
+    <button type="submit">Update Username</button>
+</form>
+
+{% endblock %}

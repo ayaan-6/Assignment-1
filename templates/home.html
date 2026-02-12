@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if username %}
+    <h1>Welcome, @{{ username }}!</h1>
+{% endif %}
+
+
+<div class="homepage-container">
+
+    <div class="left-column">
+        <h2>Recent Reviews</h2>
+ 
+        {% for r in latest_reviews %}
+            <div class="review-card">
+                <h3>{{ r.movie_title }}</h3>
+                <p><strong>Rating:</strong> {{ r.rating }}/10</p>
+                <p><strong>By:</strong> {{ r.username }}</p>
+                <p>{{ r.review_text[:150] }}...</p>
+
+                <a href="/review/{{ r.id }}" class="btn">View Full Review</a>
+            </div>
+        {% endfor %}
+    </div>
+
+
+    <div class="right-column">
+        <h2>Trending Movies</h2>
+
+        {% for m in trending_movies %}
+            <div class="movie-card">
+                <h3>{{ m.title }}</h3>
+                <p>{{ m.review_count }} reviews</p>
+
+                <a href="/movie/{{ m.id }}/reviews" class="btn">View All Reviews</a>
+                <a href="/add_review?movie_id={{ m.id }}" class="btn">Write a Review</a>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

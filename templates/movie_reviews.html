@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Reviews for {{ movie.title }}</h2>
+
+{% if reviews %}
+    {% for r in reviews %}
+        <div class="review-card">
+            <p><strong>Rating:</strong> {{ r.rating }}/10</p>
+            <p><strong>By:</strong> {{ r.username }}</p>
+            <p>{{ r.review_text }}</p>
+            <hr>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No reviews yet for this movie.</p>
+{% endif %}
+
+<a href="/add_review?movie_id={{ movie.id }}" class="btn">Write a Review</a>
+
+{% endblock %}
+

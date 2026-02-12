@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Reviews</h2>
+
+{% if reviews %}
+    <div class="review-list">
+        {% for r in reviews %}
+    <div class="review-card">
+
+        <h3>{{ r.movie_title }}</h3>
+
+        <p><strong>Rating:</strong> {{ r.rating }}/10</p>
+        <p><strong>By:</strong> {{ r.username }}</p>
+        <p><strong>Date:</strong> {{ r.date }}</p>
+
+        {% if r.summary %}
+            <p><strong>Summary:</strong> {{ r.summary }}</p>
+        {% endif %}
+
+        <p>{{ r.review_text[:200] }}{% if r.review_text|length > 200 %}...{% endif %}</p>
+
+        
+        <a href="/review/{{ r.id }}" class="view-full-btn">View Full Review</a>
+
+ 
+            </div>
+            <hr>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No reviews yet. Be the first to add one!</p>
+{% endif %}
+
+{% endblock %}

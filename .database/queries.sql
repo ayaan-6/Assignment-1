@@ -1,0 +1,84 @@
+-- CREATE TABLE Users (
+--     id INTEGER PRIMARY KEY AUTOINCREMENT,
+--     username TEXT UNIQUE NOT NULL,
+--     password TEXT NOT NULL
+-- );
+
+-- CREATE TABLE Movies (
+--     id INTEGER PRIMARY KEY AUTOINCREMENT,
+--     title TEXT UNIQUE NOT NULL,
+--     genre TEXT,
+--     year INTEGER,
+--     summary TEXT    
+-- );
+
+-- CREATE TABLE Reviews (
+--     id INTEGER PRIMARY KEY AUTOINCREMENT,
+--     user_id INTEGER NOT NULL,
+--     movie_id INTEGER NOT NULL,
+--     rating REAL NOT NULL,
+--     review_text TEXT NOT NULL,
+--     date TEXT NOT NULL,
+--     FOREIGN KEY (user_id) REFERENCES Users(id),
+--     FOREIGN KEY (movie_id) REFERENCES Movies(id)
+-- );
+
+-- INSERT INTO Movies (title, genre, year, summary) VALUES
+-- ('Dune: Part Two', 'Sci-Fi', 2024, 'Paul Atreides unites the Fremen to wage war against House Harkonnen.'),
+-- ('Oppenheimer', 'Drama', 2023, 'The story of J. Robert Oppenheimer and the creation of the atomic bomb.'),
+-- ('Barbie', 'Comedy', 2023, 'Barbie ventures into the real world to discover her true purpose.'),
+-- ('Wonka', 'Family', 2023, 'A young Willy Wonka begins his journey as a chocolatier.'),
+-- ('The Batman: Part II', 'Action', 2025, 'Batman faces a new wave of crime threatening Gotham City.'),
+-- ('Deadpool 3', 'Action', 2024, 'Deadpool returns with chaotic multiverse consequences.'),
+-- ('Inside Out 2', 'Animation', 2024, 'Riley faces new emotions as she enters her teenage years.'),
+-- ('Spider-Man: Beyond the Spider-Verse', 'Animation', 2025, 'Miles Morales continues his multiverse adventure.'),
+-- ('Avatar 3', 'Sci-Fi', 2025, 'Jake Sully and Neytiri face new threats on Pandora.'),
+-- ('Joker: Folie à Deux', 'Drama', 2024, 'Arthur Fleck returns in a twisted musical psychological journey.'),
+-- ('Mission Impossible: Dead Reckoning Part 2', 'Action', 2025, 'Ethan Hunt faces his most dangerous mission yet.'),
+-- ('The Marvels', 'Superhero', 2023, 'Captain Marvel teams up with Kamala Khan and Monica Rambeau.'),
+-- ('Godzilla x Kong: The New Empire', 'Action', 2024, 'Godzilla and Kong unite against a new titan threat.'),
+-- ('The Hunger Games: Sunrise on the Reaping', 'Sci-Fi', 2026, 'A prequel exploring the origins of the Hunger Games.'),
+-- ('Gladiator 2', 'Action', 2024, 'A new warrior rises in the Roman Empire.'),
+-- ('Mufasa: The Lion King', 'Family', 2024, 'The origin story of Mufasa, the legendary lion king.'),
+-- ('The Fantastic Four', 'Superhero', 2025, 'Marvel’s first family enters the MCU.'),
+-- ('Sonic the Hedgehog 3', 'Adventure', 2024, 'Sonic faces his most powerful enemy yet.'),
+-- ('The Lord of the Rings: The Hunt for Gollum', 'Fantasy', 2026, 'Aragorn tracks Gollum before the War of the Ring.'),
+-- ('Wicked: Part One', 'Musical', 2024, 'The untold story of the witches of Oz.'),
+-- ('Wicked: Part Two', 'Musical', 2025, 'The conclusion of Elphaba and Glinda’s journey.'),
+-- ('The Karate Kid (2025)', 'Drama', 2025, 'A new student learns martial arts discipline and identity.'),
+-- ('Smile 2', 'Horror', 2024, 'A new wave of terror spreads through a cursed entity.'),
+-- ('A Quiet Place: Day One', 'Horror', 2024, 'The beginning of the alien invasion is revealed.'),
+-- ('Kingdom of the Planet of the Apes', 'Sci-Fi', 2024, 'A new chapter in the ape civilization begins.');
+
+-- INSERT INTO Reviews (user_id, movie_id, rating, review_text, date) VALUES
+-- (1, 1, 10, 'Dune: Part Two absolutely melted my brain in the best way. The sound design alone should win every award.', '2024-03-12'),
+-- (2, 1, 8, 'Great movie but my popcorn ran out halfway and that ruined the immersion a bit.', '2024-04-01'),
+-- (3, 2, 9, 'Oppenheimer is basically a three-hour anxiety attack and I weirdly loved every second of it.', '2024-02-18'),
+-- (4, 3, 7, 'Barbie was fun, clever, and surprisingly emotional. Ken carried though, let’s be honest.', '2024-08-02'),
+-- (5, 4, 6, 'Wonka was cute but felt like it was missing something… maybe more chocolate? Idk.', '2024-12-10'),
+-- (6, 5, 9, 'The Batman Part II looks like it’s going to punch me in the face emotionally and I’m ready.', '2025-01-22'),
+-- (7, 6, 8, 'Deadpool 3 is chaotic, stupid, and perfect. Exactly what I wanted.', '2025-02-14'),
+-- (8, 7, 5, 'Inside Out 2 was fine but Anxiety hit too close to home. Felt personally attacked.', '2025-06-03'),
+-- (9, 8, 10, 'Spider-Verse continues to be peak animation. I paused multiple times just to stare at frames.', '2025-07-19'),
+-- (10, 9, 4, 'Avatar 3 looks gorgeous but I swear I’ve seen this plot three times already.', '2025-12-01'),
+-- (1, 10, 7, 'Joker 2 was weird, musical, and somehow still depressing. I think I liked it?', '2026-01-05'),
+-- (2, 11, 9, 'Mission Impossible is the only franchise where the 7th movie still slaps.', '2026-02-11'),
+-- (3, 12, 3, 'The Marvels felt like a Disney+ episode with a bigger budget. Not terrible, not great.', '2024-11-09'),
+-- (4, 13, 8, 'Godzilla x Kong is just giant monsters punching each other and honestly that’s cinema.', '2024-04-22'),
+-- (5, 14, 7, 'The Hunger Games prequel looks promising. I love political trauma in my YA content.', '2025-10-03'),
+-- (6, 15, 9, 'Gladiator 2 is shaping up to be absolutely brutal. The trailer alone gave me goosebumps.', '2025-11-17'),
+-- (7, 16, 6, 'Mufasa was emotional but I still prefer the original Lion King. Nostalgia wins.', '2024-12-25'),
+-- (8, 17, 8, 'Fantastic Four finally looks like Marvel remembered how to make movies again.', '2025-03-14'),
+-- (9, 18, 5, 'Sonic 3 was fun but Knuckles stole the whole movie. Sonic who?', '2024-09-29'),
+-- (10, 19, 9, 'The LOTR prequel is giving me hope for fantasy again. Gorgeous worldbuilding.', '2026-01-28'),
+-- (1, 20, 7, 'Wicked was surprisingly good. The singing was insane.', '2024-11-02'),
+-- (2, 21, 8, 'Wicked Part Two wrapped things up nicely. I cried a little ngl.', '2025-12-20'),
+-- (3, 22, 2, 'The new Karate Kid movie felt like a YouTube tutorial with a budget.', '2025-04-07'),
+-- (4, 23, 1, 'Smile 2 made me laugh more than scream. Not sure that was the intention.', '2024-10-31'),
+-- (5, 24, 8, 'A Quiet Place: Day One was terrifying in a very “I’m never going outside again” way.', '2024-06-15'),
+-- (6, 25, 9, 'Planet of the Apes continues to be one of the most underrated franchises ever.', '2024-05-09'),
+-- (7, 3, 6, 'Barbie was fun but the pacing felt weird. Still enjoyed it.', '2024-08-15'),
+-- (8, 1, 9, 'Dune is pure cinema. I felt like I needed a shower after the sandstorm scenes.', '2024-03-20'),
+-- (9, 10, 4, 'Joker 2 was interesting but the musical parts threw me off completely.', '2026-01-12'),
+-- (10, 13, 8, 'Monster fights were insane. I watched it twice just for the sound design.', '2024-04-25');
+

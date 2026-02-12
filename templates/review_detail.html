@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="full-review-container">
+
+    <div class="full-review-header">
+        <h1>{{ review.movie_title }}</h1>
+        <p class="review-meta">
+            Reviewed by <span>@{{ review.username }}</span> • 
+            {{ review.date }} • 
+            ⭐ {{ review.rating }}/10
+        </p>
+    </div>
+
+    <div class="full-review-body">
+        <h3>Review</h3>
+        <p>{{ review.review_text }}</p>
+    </div>
+
+    <a href="/reviews" class="back-btn">Back?</a>
+
+
+</div>
+
+{% endblock %}

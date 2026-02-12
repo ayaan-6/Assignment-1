@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add a Review</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+
+    <input type="hidden" name="movie_id" value="{{ movie_id }}">
+
+    <label>Movie Title</label>
+    <input type="text" name="movie_title" required>
+
+    <label>Rating (0–10)</label>
+    <input type="number" name="rating" min="0" max="10" step="0.1" required>
+
+    <label>Your Review</label>
+    <textarea name="review_text" rows="5" required></textarea>
+
+    <button type="submit">Submit Review</button>
+</form>
+
+{% endblock %}
